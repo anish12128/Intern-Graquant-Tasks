@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 public class StudentDAO {
-    private final Map<Integer, StudentModel> students = new HashMap<>();
+    private  Map<Integer, StudentModel> students = new HashMap<>();
 
     public void save(StudentModel student) {
         students.put(student.getId(), student);

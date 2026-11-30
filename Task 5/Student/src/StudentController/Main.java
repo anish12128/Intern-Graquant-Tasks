@@ -1,5 +1,4 @@
-
-import StudentController.StudentController;
+package StudentController;
 import StudentDAO.StudentDAO;
 import StudentModel.StudentModel;
 import java.util.Scanner;
