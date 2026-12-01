@@ -1,0 +1,83 @@
+package StudentProject.Controller;
+
+//import java.util.HashMap;
+//import java.util.Map;
+import java.util.Scanner;
+
+import StudentProject.Model.StudentModel;
+import StudentProject.ServiceImpl.StudentServiceIMPL;
+
+public class StudentControlerUtility {
+	private StudentServiceIMPL studentService = new StudentServiceIMPL();
+	Scanner scaner = new Scanner(System.in);
+
+	public void createStudent() {
+		System.out.print("Enter Unique ID: ");
+		int id = scaner.nextInt();
+		scaner.nextLine();
+
+		System.out.print("Enter Roll No: ");
+		int rollNo = scaner.nextInt();
+		scaner.nextLine();
+
+		System.out.print("Enter Name: ");
+		String name = scaner.nextLine();
+
+		System.out.print("Enter Department: ");
+		String dept = scaner.nextLine();
+
+		System.out.print("Enter College Name: ");
+		String collegeName = scaner.nextLine();
+		StudentModel student = new StudentModel(id, rollNo, name, dept, collegeName);
+
+		StudentModel saved = studentService.createStudent(student);
+		System.out.println("student Created: " + saved);
+
+	}
+
+	public void deleteStudent() {
+		System.out.print("Enter Unique ID to delete: ");
+		int deleteId = scaner.nextInt();
+		scaner.nextLine();
+
+		StudentModel delete = studentService.deleteStudent(deleteId);
+		System.out.println("studnet got deletedd sucessfully" + delete);
+	}
+
+	public void updateStudent() {
+		System.out.print("Enter Unique ID to update: ");
+		int updateId = scaner.nextInt();
+		scaner.nextLine();
+
+		System.out.print("Enter new Roll No: ");
+		int newRollNo = scaner.nextInt();
+		scaner.nextLine();
+
+		System.out.print("Enter new Name: ");
+		String newName = scaner.nextLine();
+
+		System.out.print("Enter new Department: ");
+		String newDept = scaner.nextLine();
+
+		System.out.print("Enter new College Name: ");
+		String newCollege = scaner.nextLine();
+		StudentModel student=new StudentModel(updateId, newRollNo, newName, newDept, newCollege);
+
+		StudentModel update = studentService.updateStudent(student);
+		System.out.println("student updated sucessfully" + update);
+	}
+
+	public void findByID() {
+		System.out.print("Enter Unique ID: ");
+		int displayId = scaner.nextInt();
+		scaner.nextLine();
+
+
+		StudentModel student = studentService.findById(displayId);
+		System.out.println("Retrieved Student: " + student);
+	}
+
+	public void findAll() {
+		System.out.println("Students listed : " + studentService.findAll());
+	}
+}

@@ -1,0 +1,34 @@
+package StudentProject.DAO;
+
+import java.util.HashMap;
+
+import StudentProject.Model.StudentModel;
+
+public class StudentDAO {
+	private HashMap<Integer, StudentModel> studentMap = new HashMap<>();
+
+	public StudentModel createStudent(StudentModel student) {
+		studentMap.put(student.getId(), student);
+		return student;
+	}
+
+	public StudentModel deleteStudent(int id) {
+		return studentMap.remove(id);
+
+	}
+
+	public StudentModel updateStudent(StudentModel student) {
+		studentMap.replace(student.getId(), student);
+		return student;
+
+	}
+	
+	public StudentModel findById(int id) {
+		return studentMap.get(id);
+	}
+	
+	public HashMap<Integer, StudentModel> findAll() {
+		return studentMap;
+	}
+
+}

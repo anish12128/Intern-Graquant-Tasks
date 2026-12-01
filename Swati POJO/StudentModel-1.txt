@@ -1,0 +1,64 @@
+package StudentProject.Model;
+
+public class StudentModel {
+	private int id;
+	private int rollNo;
+	private String name;
+	private String dept;
+	private String collegeName;
+
+	    public StudentModel(int id, int rollNo, String name, String dept, String collegeName) {
+		this.id = id;
+		this.rollNo = rollNo;
+		this.name = name;
+		this.dept = dept;
+		this.collegeName = collegeName;
+	}
+	
+	public int getId() {
+		return id;
+	}
+
+	public void setUniqueId(int id) {
+		this.id = id;
+	}
+
+	public int getRollNo() {
+		return rollNo;
+	}
+
+	public void setRollNo(int rollNo) {
+		this.rollNo = rollNo;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getDept() {
+		return dept;
+	}
+
+	public void setDept(String dept) {
+		this.dept = dept;
+	}
+
+	public String getCollegeName() {
+		return collegeName;
+	}
+
+	public void setCollegeName(String collegeName) {
+		this.collegeName = collegeName;
+	}
+	
+	@Override
+	public String toString() {
+		return "[ID=" + id + ", RollNo=" + rollNo + ", Name=" + name
+				+ ", Dept=" + dept + ", College=" + collegeName + "]";
+	}
+
+}

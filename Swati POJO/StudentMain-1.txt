@@ -1,0 +1,50 @@
+
+package StudentProject.Controller;
+import java.util.Scanner;
+
+public class StudentMain {
+	
+		public static void main(String[] args) {
+			StudentControlerUtility controller = new StudentControlerUtility();
+			Scanner scaner = new Scanner(System.in);
+			while (true) {
+
+				System.out.println("\n===== STUDENT DATABASE ===== \n 1.create \n 2.Find \n 3.FindAll \n 4.update \n 5.delete \n 6.exit \n");
+				System.out.print("Enter operation: ");
+				String operation = scaner.nextLine();
+
+				switch (operation.toLowerCase()) {
+
+				case "create":
+					controller.createStudent();
+					break;
+
+				case "Find":
+					controller.findByID();
+					break;
+
+				case "FindAll":
+					controller.findAll();
+					break;
+
+				case "update":
+					controller.updateStudent();
+					break;
+
+				case "delete":
+					controller.deleteStudent();
+					break;
+
+				case "exit":
+					System.out.println("Program ended.");
+					scaner.close();
+					return;
+
+				default:
+					System.out.println("Invalid operation!");
+				}
+			}
+		}
+	}
+
+
